@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Remove 25 exact duplicates; quarantine 17 invalid rows; retain 483 clean rows.,Removed 25 exact duplicates; quarantined 17 rows; retained 483 clean rows.,PASS,"clean_transactions.csv, quarantined_records.csv and quality_log.csv"
+T02,Missing or empty input,The cleaning process should stop with a clear missing-file error.,FileNotFoundError raised for a deliberately supplied nonexistent input path.,PASS,Reproduce by running: python clean_transactions.py missing_input.csv
+T03,Constraint violation,A record with unit_price <= 0 or quantity <= 0 should fail the documented positive-value constraint check.,Synthetic test record with unit_price = -10 was rejected by the constraint validator.,PASS,The constraint test in clean_transactions.py; synthetic example is not added to the supplied dataset.

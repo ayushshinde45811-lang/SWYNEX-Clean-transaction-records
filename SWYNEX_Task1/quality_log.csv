@@ -1,0 +1,12 @@
+metric,value,notes
+original_rows,525,Input row count
+exact_duplicate_rows_removed,25,Exact duplicate rows; first copy retained
+rows_after_deduplication,500,Rows remaining after exact duplicate removal
+invalid_date_rows,10,Count after deduplication
+missing_unit_price_rows,8,Count after deduplication
+rows_with_both_invalid_date_and_missing_price,1,Overlap; counted once in quarantine total
+quarantined_rows,17,Union of invalid-date and missing-price rows
+clean_rows,483,Accepted rows in final clean CSV
+returned_rows_in_clean_data,39,Retained but sales_amount set to zero
+non_returned_rows_in_clean_data,444,Sales amount calculated as quantity × unit_price
+category_labels_normalized,Yes,Trimmed whitespace and standardized title case
