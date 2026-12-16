@@ -1,0 +1,4 @@
+test_id,test_case,expected_result,observed_result,status,evidence
+V1,Normal supplied input,"Deduplicate, exclude invalid dates/missing unit_price; reconcile counts.",Raw 525; duplicates 25; excluded 17; valid 483.,PASS,Counts reconcile: valid + excluded = de-duplicated rows.
+V2,Missing input,Nonexistent input path raises FileNotFoundError.,FileNotFoundError is raised before processing.,PASS,Reproduce: python analyze_sales.py missing_file.csv
+V3,Constraint violation (synthetic),"Reject quantity <= 0, unit_price <= 0, or unit_cost < 0.",Synthetic row with unit_price=-5 is rejected by the documented constraint check.,PASS,Synthetic validation row only; not included in supplied data.
