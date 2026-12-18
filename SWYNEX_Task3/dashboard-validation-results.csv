@@ -1,0 +1,5 @@
+Test ID,Scenario / Filters,Expected Result,Observed Result,Evidence / Method,Status
+V01,Month=All; Region=All,"Net Sales ₹699,180.00; GP ₹244,662.88; Margin 34.99%; Return 8.07%; Records 483","Calculated from 483 cleaned rows: ₹699,180.00; ₹244,662.88; 34.99%; 8.07%; 483",Recalculation from cleaned data; matches Task 02 KPI reference,PASS
+V02,Month=2026-01; Region=North,"Net Sales ₹20,150.00; GP ₹7,512.47; Records 20","Independent subset calculation: ₹20,150.00; ₹7,512.47; 20",Filtered rows manually recomputed from cleaned data,PASS
+V03,Month=All; Region=Central (no matching records),All KPI values display 0; no matching rows,No matching rows; sales ₹0.00; GP ₹0.00; records 0,Empty-state test using no-data region selection,PASS
+V04,Reset Month=All; Region=All,Dashboard returns to baseline Task 02 totals,"Baseline restored: ₹699,180.00 net sales; ₹244,662.88 gross profit; 483 records",Reset test: return both dropdowns to All,PASS
